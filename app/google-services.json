@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "253385290444",
+    "project_id": "capitalp-d3cf6",
+    "storage_bucket": "capitalp-d3cf6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:253385290444:android:72eca8fb3ec2a9c0794869",
+        "android_client_info": {
+          "package_name": "com.caapiitaipp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_xLgLoTYv3QsxdzBApTLaFsOPt0SJGXY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
