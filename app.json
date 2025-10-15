@@ -2,6 +2,7 @@
   "expo": {
     "name": "CapitalP",
     "slug": "capitalp",
+    "scheme": "capitalp",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/logoIos.png",
@@ -14,11 +15,12 @@
     },
     "ios": {
       "supportsTablet": false,
-      "googleServicesFile": "./app/GoogleService-Info.plist",
       "infoPlist": {
-        "NSUserTrackingUsageDescription": "This app does not collect or share personal data. Tracking permissions may be requested by third-party libraries such as Firebase for attribution or analytics purposes.",
-        "NSLocationWhenInUseUsageDescription": "This app does not use location services, but third-party libraries like Firebase may request this permission to improve performance or functionality.",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app does not access your location. Location permissions may be requested by integrated libraries but are not used directly by this app.",
+          "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
+          "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
+          "NSCameraUsageDescription": "This app requires access to your camera to take photos.",
+          "NSLocationWhenInUseUsageDescription": "This app does not use location services, but third-party libraries like AppsFlyer or Firebase may request this permission to improve performance or functionality.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "This app does not access your location. Location permissions may be requested by integrated libraries (e.g., AppsFlyer) but are not used directly by this app.",
         "SKAdNetworkItems": [
           {
             "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
@@ -47,27 +49,16 @@
       },
       "package": "com.caapiitaipp",
       "permissions": [
-        "com.google.android.gms.permission.AD_ID"
-      ],
-      "googleServicesFile": "./app/google-services.json"
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/logoIos.png"
     },
     "plugins": [
-      "@react-native-firebase/app",
-      [
-        "onesignal-expo-plugin",
-        {
-          "mode": "production"
-        }
-      ],
-      [
-        "expo-tracking-transparency",
-        {
-          "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
-        }
-      ],
       [
         "expo-build-properties",
         {
@@ -78,49 +69,30 @@
             "enableBitcode": false
           },
           "android": {
-            "enableProguardInReleaseBuilds": true,
-            "extraGradlePlugins": {
-              "com.google.gms.google-services": "4.4.2"
-            },
-            "extraAppGradlePlugins": [
-              "com.google.gms.google-services"
-            ],
-            "extraDependencies": [
-              "implementation platform('com.google.firebase:firebase-bom:33.3.0')",
-              "implementation 'com.google.firebase:firebase-analytics'"
-            ]
+            "enableProguardInReleaseBuilds": true
           }
         }
       ]
     ],
     "extra": {
       "eas": {
-        "projectId": "059784d2-7ce9-41ec-85dd-f36c1df1b9c5",
+        "projectId": "",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
-                {
-                  "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.caapiitaipp.OneSignalNotificationServiceExtension",
-                  "entitlements": {
-                    "com.apple.security.application-groups": [
-                      "group.com.caapiitaipp.onesignal"
-                    ]
-                  }
-                }
               ]
             }
           }
         }
       }
     },
-    "runtimeVersion": "1.0.1",
+    "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
         "expo-channel-name": "capitalp"
       },
-      "url": "https://u.expo.dev/059784d2-7ce9-41ec-85dd-f36c1df1b9c5"
+      "url": ""
     }
   }
 }

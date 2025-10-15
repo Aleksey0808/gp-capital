@@ -1,7 +1,8 @@
 
-import { AppState, View, Image, StyleSheet, StatusBar } from "react-native";
+import { AppState, View, Image, StyleSheet, StatusBar, Linking } from "react-native";
 import React, { useEffect } from "react";
 import { NavigationContainer } from "@react-navigation/native";
+import { navigationRef, replace } from './navigationRef';
 import { createStackNavigator } from "@react-navigation/stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import PreviewScreen from "./src/screens/PreviewScreen";
@@ -9,7 +10,6 @@ import WelcomeScreen from "./src/screens/WelcomeScreen";
 import WelcomeNextScreen from "./src/screens/WelcomeNextScreen";
 import HomeScreen from "./src/screens/HomeScreen";
 import NewsDetailScreen from "./src/screens/NewsDetailScreen";
-import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import AnalyticsScreen from "./src/screens/AnalyticsScreen";
 import EmergencyFundCalculatorScreen from "./src/screens/EmergencyFundCalculatorScreen";
 import SavingsDebtScreen from "./src/screens/SavingsDebtScreen";
@@ -68,21 +68,27 @@ const TabNavigator = () => {
 };
 
 export default function App() {
-  const getPermission = async () => {
-    if (AppState.currentState === "active") {
-      await requestTrackingPermissionsAsync();
-    } else {
-      setTimeout(() => getPermission(), 100);
-    }
-  };
 
   useEffect(() => {
-    getPermission();
-  }, []);
+    const handleDeepLink = (url) => {
+      if (!url || globalThis.__deeplinkRedirected) return;
 
+      globalThis.__deeplinkRedirected = true;
+      replace('Preview');
+    };
+
+    Linking.getInitialURL().then(handleDeepLink);
+
+    const subscription = Linking.addEventListener('url', ({ url }) => {
+      handleDeepLink(url);
+    });
+
+    return () => subscription.remove();
+  }, []);
+ 
   return (
     <FinancialHealthProvider>
-      <NavigationContainer>
+      <NavigationContainer ref={navigationRef}>
         <StatusBar 
           barStyle="light-content" 
           backgroundColor="transparent" 

@@ -9,7 +9,7 @@ import {
   Image,
   ActivityIndicator
 } from 'react-native';
-import * as Updates from "expo-updates";
+// import * as Updates from "expo-updates";
 import * as Progress from 'react-native-progress';
 import LinearGradient from 'react-native-linear-gradient';
 
@@ -30,17 +30,17 @@ const PreviewScreen = ({ navigation }) => {
     return () => clearInterval(interval); 
   }, []);
   
-  async function updatetext() {
-    const res = await Updates.checkForUpdateAsync();
-    if (res.isAvailable) {
-      await Updates.fetchUpdateAsync();
-      await Updates.reloadAsync();
-    }
-  }
+  // async function updatetext() {
+  //   const res = await Updates.checkForUpdateAsync();
+  //   if (res.isAvailable) {
+  //     await Updates.fetchUpdateAsync();
+  //     await Updates.reloadAsync();
+  //   }
+  // }
 
-  useEffect(() => {
-    updatetext();
-  }, []);
+  // useEffect(() => {
+  //   updatetext();
+  // }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -51,31 +51,31 @@ const PreviewScreen = ({ navigation }) => {
   }, [navigation]);
 
   return (
-     <LinearGradient
-      colors={['#0057f2', '#2e75f4', '#6e9bec', '#abc3ed']}
-      style={styles.container}
-    >
-      <Text style={styles.title}>CapitalP</Text>
-      <View style={styles.progressContainer}>
-        <Progress.Bar
-          progress={progress} 
-          width={250} 
-          height={8}
-          color="#2e75f4" 
-          unfilledColor="#fff" 
-          borderWidth={3} 
-          borderColor='#abc3ed'
-          borderRadius={20} 
-          animated={true} 
-        />
-      </View>
-       <Image source={require('../../assets/images/1.png')} style={[styles.image1, {top: 100, right: 40}]} />
-       <Image source={require('../../assets/images/2.png')} style={[styles.image1, {top: 150, left: 30}]} />
-       <Image source={require('../../assets/images/3.png')} style={[styles.image1, {top: 190, right: 160}]} />
-       <Image source={require('../../assets/images/4.png')} style={[styles.image1, {bottom: 150, left: 40}]} />
-       <Image source={require('../../assets/images/5.png')} style={[styles.image1, {bottom: 170, right: 30}]} />
-       <Image source={require('../../assets/images/6.png')} style={[styles.image1, {top: 300, right: 40}]} />
-      </LinearGradient>
+    <LinearGradient
+          colors={['#0057f2', '#2e75f4', '#6e9bec', '#abc3ed']}
+          style={styles.container}
+        >
+          <Text style={styles.title}>GP Capital</Text>
+          <View style={styles.progressContainer}>
+            <Progress.Bar
+              progress={progress} 
+              width={250} 
+              height={8}
+              color="#2e75f4" 
+              unfilledColor="#fff" 
+              borderWidth={3} 
+              borderColor='#abc3ed'
+              borderRadius={20} 
+              animated={true} 
+            />
+          </View>
+           <Image source={require('../../assets/images/1.png')} style={[styles.image1, {top: 100, right: 40}]} />
+           <Image source={require('../../assets/images/2.png')} style={[styles.image1, {top: 150, left: 30}]} />
+           <Image source={require('../../assets/images/3.png')} style={[styles.image1, {top: 190, right: 160}]} />
+           <Image source={require('../../assets/images/4.png')} style={[styles.image1, {bottom: 150, left: 40}]} />
+           <Image source={require('../../assets/images/5.png')} style={[styles.image1, {bottom: 170, right: 30}]} />
+           <Image source={require('../../assets/images/6.png')} style={[styles.image1, {top: 300, right: 40}]} />
+          </LinearGradient>
   );
 };
 
